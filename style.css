@@ -699,7 +699,7 @@ a:focus-visible {
 
 :root[data-theme='light'] .calendar-preview {
     box-shadow:
-        0 4px 12px rgba(73, 48, 17, 0.50),
+        0 4px 12px rgba(73, 48, 17, 0.70),
         0 18px 42px rgba(73, 48, 17, 0.18);
     border: 1px solid var(--line);
     border-radius: 50%;
@@ -707,7 +707,7 @@ a:focus-visible {
 
 :root[data-theme='dark'] .calendar-preview {
     box-shadow:
-        0 2px 14px rgba(214, 178, 120, 0.50),
+        0 2px 14px rgba(214, 178, 120, 0.70),
         0 12px 48px rgba(214, 178, 120, 0.16);
     border: 1px solid var(--line);
     border-radius: 50%;
