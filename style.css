@@ -691,7 +691,7 @@ a:focus-visible {
     display: block;
     width: 80%;
     max-width: 680px;
-    padding: 8px;
+    padding: 4px;
     height: auto;
     margin: 18px auto;
     border: 1px solid var(--line);
@@ -795,6 +795,7 @@ a:focus-visible {
 @media (width > 760px) {
     .calendar-preview {
         max-width: 520px;
+        padding: 8px;
     }
 }
 
