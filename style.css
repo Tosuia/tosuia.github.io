@@ -795,7 +795,6 @@ a:focus-visible {
 @media (width > 760px) {
     .calendar-preview {
         max-width: 520px;
-        padding: 8px;
     }
 }
 
