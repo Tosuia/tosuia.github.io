@@ -238,7 +238,7 @@ a:focus-visible {
 }
 
 .header-text h1 {
-    margin: 0 0 14px;
+    margin: 0 0 14px;     /* original margin restored; position/z-index removed */
     color: var(--heading);
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: clamp(3rem, 10vw, 6rem);
@@ -687,17 +687,47 @@ a:focus-visible {
     box-shadow: 0 20px 42px var(--shadow);
 }
 
-.calendar-preview {
-    display: block;
+.calendar-wrap {
+    position: relative;   /* anchor for the handwritten note */
+    container-type: inline-size; /* enable container-relative scaling */
     width: 80%;
     max-width: 680px;
-    padding: 4px;
+    margin: 18px auto;    /* normal spacing, no overlap */
+}
+
+.calendar-preview {
+    display: block;
+    width: 100%;
     height: auto;
-    margin: 18px auto;
+    padding: 4px;
     border: 1px solid var(--line);
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
     box-shadow: 0 12px 28px var(--shadow);
+}
+
+.handwritten-note {
+    position: absolute;
+    left: 50%;
+    bottom: 10%;
+    z-index: 2;
+    transform: translateX(-50%) rotate(-5deg);
+    font-family: 'Over the Rainbow', cursive;
+    font-size: 20cqw;    /* % of the calendar container width */
+    font-weight: 500;
+    line-height: 1.2;
+    color: #FFF8ED; /* #f0a020 #FFF8ED */
+    text-shadow:
+        0 0 0.03em rgba(0, 0, 0, 0.9),
+        0 0.03em 0.15em rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@media (width > 760px) {
+    .calendar-wrap {
+        max-width: 520px;
+    }
 }
 
 
