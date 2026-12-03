@@ -714,7 +714,7 @@ a:focus-visible {
     transform: translateX(-50%) rotate(-5deg);
     font-family: 'Over the Rainbow', cursive;
     font-size: 20cqw;    /* % of the calendar container width */
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     color: #FFF8ED; /* #f0a020 #FFF8ED */
     text-shadow:
