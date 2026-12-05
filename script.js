@@ -129,7 +129,7 @@
       if (previous === 'up' || previous === 'down') {
         submitted = previous;
         markSelected(previous);
-        showMessage('Už se jednou hodnotilo...');
+        showMessage('Už jsi hodnotil(a)...');
         return;
       }
       submitted = choice;
