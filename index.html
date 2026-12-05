@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang='cs' data-theme='dark'>
+<html lang="cs" data-theme="dark">
   <head>
-    <meta charset='UTF-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <meta name='robots' content='index, follow'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PDF a PNG Plánovací kalendáře</title>
-    <meta name='description' content='Plánovací kalendáře ke stažení zdarma. České a slovenské verze pro tisk na A5, A4 nebo A3.'>
-    <link rel='canonical' href='https://tosuia.github.io'>
-    <link rel='icon' type='image/png' href='img/my-icon.png'>
+    <meta name="description" content="Plánovací kalendáře ke stažení zdarma. České a slovenské verze pro tisk na A5, A4 nebo A3.">
+    <link rel="canonical" href="https://tosuia.github.io">
+    <link rel="icon" type="image/png" href="img/my-icon.png">
+    <link rel="apple-touch-icon" href="img/my-icon.png">
+
     <meta property="og:title" content="PDF a PNG Plánovací kalendáře">
-    <meta property="og:description" content="České a slovenské plánovací kalendáře ke stažení zdarma. Vhodné k tisku ve vysokém rozlišení
-na formáty A5, A4 a A3.">
+    <meta property="og:description" content="České a slovenské plánovací kalendáře ke stažení zdarma. Vhodné k tisku ve vysokém rozlišení na formáty A5, A4 a A3.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://tosuia.github.io/">
+    <meta property="og:url" content="https://tosuia.github.io">
     <meta property="og:site_name" content="Plánovací kalendáře">
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:locale:alternate" content="sk_SK">
@@ -27,283 +27,220 @@ na formáty A5, A4 a A3.">
     <meta name="twitter:description" content="České a slovenské plánovací kalendáře ke stažení zdarma. Vhodné k tisku ve vysokém rozlišení na formáty A5, A4 a A3.">
     <meta name="twitter:image" content="https://tosuia.github.io/img/preview.png">
     <meta name="twitter:image:alt" content="Ukázka plánovacího kalendáře">
-    <meta name='theme-color' content='#120d08'>
-    <link rel='preconnect' href='https://fonts.googleapis.com'>
-    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-    <link href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap' rel='stylesheet'>
-      <link href="https://fonts.googleapis.com/css2?family=Over+the+Rainbow&display=swap" rel="stylesheet">
-    <link rel='stylesheet' href='style.css'>
-    <!-- Set theme before paint to avoid a flash of the wrong mode -->
+    <meta name="theme-color" content="#120d08">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;700;800&family=Over+the+Rainbow&display=swap">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Set theme before first paint: saved choice, otherwise the system preference -->
     <script>
-      (function() {
+      (function () {
+        var theme = 'dark';
         try {
-          var saved = localStorage.getItem('theme') || 'dark';
-          document.documentElement.setAttribute('data-theme', saved);
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
-    <script async src='https://www.googletagmanager.com/gtag/js?id=G-2VYE45JZ54'></script>
+
+    <!-- Google Analytics: loaded only after the visitor consents (GDPR) -->
     <script>
       window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      (function () {
+        var GA_ID = 'G-2VYE45JZ54';
+        var granted = false;
+        try { granted = localStorage.getItem('analytics-consent') === 'granted'; } catch (e) {}
 
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-2VYE45JZ54');
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: granted ? 'granted' : 'denied'
+        });
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+
+        window.loadAnalytics = function () {
+          if (window.__gaLoaded) return;
+          window.__gaLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+        };
+
+        if (granted) window.loadAnalytics();
+      })();
     </script>
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <main class='container' aria-label='Plánovací kalendáře ke stažení'>
-      <div class='card-backdrop card-backdrop--top' aria-hidden='true'></div>
-      <div class='card-backdrop card-backdrop--bottom' aria-hidden='true'></div>
-      <button id='theme-toggle' class='theme-toggle' type='button' aria-label='Přepnout světlý a tmavý režim' title='Přepnout režim'>
-        <svg class='icon-sun' viewBox='0 0 24 24' aria-hidden='true'>
-          <circle cx='12' cy='12' r='4.2'></circle>
-          <g stroke-linecap='round'>
-            <line x1='12' y1='2.2' x2='12' y2='5'></line>
-            <line x1='12' y1='19' x2='12' y2='21.8'></line>
-            <line x1='2.2' y1='12' x2='5' y2='12'></line>
-            <line x1='19' y1='12' x2='21.8' y2='12'></line>
-            <line x1='4.9' y1='4.9' x2='6.9' y2='6.9'></line>
-            <line x1='17.1' y1='17.1' x2='19.1' y2='19.1'></line>
-            <line x1='4.9' y1='19.1' x2='6.9' y2='17.1'></line>
-            <line x1='17.1' y1='6.9' x2='19.1' y2='4.9'></line>
+    <main class="container">
+      <div class="card-backdrop card-backdrop--top" aria-hidden="true"></div>
+      <div class="card-backdrop card-backdrop--bottom" aria-hidden="true"></div>
+
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Přepnout režim" title="Přepnout režim">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <g stroke-linecap="round">
+            <line x1="12" y1="2.2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="21.8"></line>
+            <line x1="2.2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="21.8" y2="12"></line>
+            <line x1="4.9" y1="4.9" x2="6.9" y2="6.9"></line>
+            <line x1="17.1" y1="17.1" x2="19.1" y2="19.1"></line>
+            <line x1="4.9" y1="19.1" x2="6.9" y2="17.1"></line>
+            <line x1="17.1" y1="6.9" x2="19.1" y2="4.9"></line>
           </g>
         </svg>
-        <svg class='icon-moon' viewBox='0 0 24 24' aria-hidden='true'>
-          <path d='M20.5 14.4A8 8 0 0 1 9.6 3.5a0.6 0.6 0 0 0-0.8-0.8 9.2 9.2 0 1 0 12.5 12.5 0.6 0.6 0 0 0-0.8-0.8z'></path>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.4A8 8 0 0 1 9.6 3.5a0.6 0.6 0 0 0-0.8-0.8 9.2 9.2 0 1 0 12.5 12.5 0.6 0.6 0 0 0-0.8-0.8z"></path>
         </svg>
       </button>
-      <section class='hero' aria-labelledby='page-title'>
-        <p class='eyebrow'>Zdarma ke stažení</p>
-       <header class="header-text">
-  <h1 id="page-title">PŘEHLEDNÉ<br>plánovací kalendáře<br>2027 &amp; 2028</h1>
 
- <div class="calendar-wrap">
-  <img src="img/calendar-preview.jpg" alt="Náhled kalendáře" class="calendar-preview" width="2100" height="2100">
-  <span class="handwritten-note">tosuia.github.io</span>
-</div>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Zdarma ke stažení</p>
+        <header class="header-text">
+          <h1 id="page-title"><span class="caps">Přehledné</span><br>plánovací kalendáře<br>2027 &amp; 2028</h1>
 
-  <p>• České a slovenské verze.<br>• Každý rok v PDF a PNG.<br>• Vhodné k tisku ve vysokém rozlišení<br>na formáty A5, A4 nebo A3.</p>
-</header>
-        <p class='updated'>Aktualizováno 04.12.2026</p>
+          <div class="calendar-wrap">
+            <img src="img/calendar-preview.jpg" alt="Náhled kalendáře" class="calendar-preview" width="2100" height="2100" fetchpriority="high" decoding="async">
+            <span class="handwritten-note" aria-hidden="true">tosuia.github.io</span>
+          </div>
+
+          <ul class="features" role="list">
+            <li>České a slovenské verze.</li>
+            <li>Každý rok v PDF a PNG.</li>
+            <li>Vhodné k tisku ve vysokém rozlišení<br>na formáty A5, A4 nebo A3.</li>
+          </ul>
+        </header>
+        <p class="updated">Aktualizováno <time datetime="2026-12-04">04. 12. 2026</time></p>
       </section>
-      <div class='page-divider' aria-hidden='true'></div>
-      <section class='download-grid' aria-label='Stažení kalendářů'>
-        <div class='lang-card'>
-          <div class='lang-head'>
-            <img src='img/cz.png' alt='Česká verze' class='flag'>
+
+      <div class="page-divider" aria-hidden="true"></div>
+
+      <section class="download-grid" aria-label="Stažení kalendářů">
+        <div class="lang-card">
+          <div class="lang-head">
+            <img src="img/cz.png" alt="" class="flag" width="56" height="56">
             <div>
-              <p class='lang-label'>Česká verze</p>
+              <p class="lang-label">Česká verze</p>
               <h2>CZ</h2>
             </div>
           </div>
-          <ul class='downloads'>
-            <li>
-              <a href='pdf/PK_2027_CZ_flattened_600dpi.pdf' download='PK_2027_CZ_flattened_600dpi.pdf'>PDF 2027</a>
-            </li>
-            <li>
-              <a href='pdf/PK_2028_CZ_flattened_600dpi.pdf' download='PK_2028_CZ_flattened_600dpi.pdf'>PDF 2028</a>
-            </li>
-            <li>
-              <a href='pdf/PK_27_28_CZ_flattened_600dpi.pdf' download='PK_27_28_CZ_flattened_600dpi.pdf'>PDF kombo A5</a>
-            </li>
-            <li class='downloads-divider' aria-hidden='true'></li>
-            <li>
-              <a href='png/PK_2027_CZ_page_001_600dpi.png' download='PK_2027_CZ_page_001_600dpi.png'>png 2027</a>
-            </li>
-            <li>
-              <a href='png/PK_2028_CZ_page_001_600dpi.png' download='PK_2028_CZ_page_001_600dpi.png'>png 2028</a>
-            </li>
-            <li>
-              <a href='png/PK_27_28_CZ_page_001_600dpi.png' download='PK_27_28_CZ_page_001_600dpi.png'>png kombo A5</a>
-            </li>
+          <ul class="downloads">
+            <li><a href="pdf/PK_2027_CZ_flattened_600dpi.pdf" download>PDF 2027<span class="visually-hidden"> – česká verze</span></a></li>
+            <li><a href="pdf/PK_2028_CZ_flattened_600dpi.pdf" download>PDF 2028<span class="visually-hidden"> – česká verze</span></a></li>
+            <li><a href="pdf/PK_27_28_CZ_flattened_600dpi.pdf" download>PDF kombo A5<span class="visually-hidden"> – česká verze</span></a></li>
+          </ul>
+          <div class="downloads-divider" aria-hidden="true"></div>
+          <ul class="downloads">
+            <li><a href="png/PK_2027_CZ_page_001_600dpi.png" download>PNG 2027<span class="visually-hidden"> – česká verze</span></a></li>
+            <li><a href="png/PK_2028_CZ_page_001_600dpi.png" download>PNG 2028<span class="visually-hidden"> – česká verze</span></a></li>
+            <li><a href="png/PK_27_28_CZ_page_001_600dpi.png" download>PNG kombo A5<span class="visually-hidden"> – česká verze</span></a></li>
           </ul>
         </div>
-        <div class='lang-card'>
-          <div class='lang-head'>
-            <img src='img/sk.png' alt='Slovenská verzia' class='flag'>
+
+        <div class="lang-card" lang="sk">
+          <div class="lang-head">
+            <img src="img/sk.png" alt="" class="flag" width="56" height="56">
             <div>
-              <p class='lang-label'>Slovenská verzia</p>
+              <p class="lang-label">Slovenská verzia</p>
               <h2>SK</h2>
             </div>
           </div>
-          <ul class='downloads'>
-            <li>
-              <a href='pdf/PK_2027_SK_flattened_600dpi.pdf' download='PK_2027_SK_flattened_600dpi.pdf'>PDF 2027</a>
-            </li>
-            <li>
-              <a href='pdf/PK_2028_SK_flattened_600dpi.pdf' download='PK_2028_SK_flattened_600dpi.pdf'>PDF 2028</a>
-            </li>
-            <li>
-              <a href='pdf/PK_27_28_SK_flattened_600dpi.pdf' download='PK_27_28_SK_flattened_600dpi.pdf'>PDF kombo A5</a>
-            </li>
-            <li class='downloads-divider' aria-hidden='true'></li>
-            <li>
-              <a href='png/PK_2027_SK_page_001_600dpi.png' download='PK_2027_SK_page_001_600dpi.png'>png 2027</a>
-            </li>
-            <li>
-              <a href='png/PK_2028_SK_page_001_600dpi.png' download='PK_2028_SK_page_001_600dpi.png'>png 2028</a>
-            </li>
-            <li>
-              <a href='png/PK_27_28_SK_page_001_600dpi.png' download='PK_27_28_SK_page_001_600dpi.png'>png kombo A5</a>
-            </li>
+          <ul class="downloads">
+            <li><a href="pdf/PK_2027_SK_flattened_600dpi.pdf" download>PDF 2027<span class="visually-hidden"> – slovenská verzia</span></a></li>
+            <li><a href="pdf/PK_2028_SK_flattened_600dpi.pdf" download>PDF 2028<span class="visually-hidden"> – slovenská verzia</span></a></li>
+            <li><a href="pdf/PK_27_28_SK_flattened_600dpi.pdf" download>PDF kombo A5<span class="visually-hidden"> – slovenská verzia</span></a></li>
+          </ul>
+          <div class="downloads-divider" aria-hidden="true"></div>
+          <ul class="downloads">
+            <li><a href="png/PK_2027_SK_page_001_600dpi.png" download>PNG 2027<span class="visually-hidden"> – slovenská verzia</span></a></li>
+            <li><a href="png/PK_2028_SK_page_001_600dpi.png" download>PNG 2028<span class="visually-hidden"> – slovenská verzia</span></a></li>
+            <li><a href="png/PK_27_28_SK_page_001_600dpi.png" download>PNG kombo A5<span class="visually-hidden"> – slovenská verzia</span></a></li>
           </ul>
         </div>
-        <div class='lang-card'>
-          <div class='lang-head'>
-            <img src='img/znak.png' alt='Bruntálská varianta' class='flag'>
+
+        <div class="lang-card">
+          <div class="lang-head">
+            <img src="img/znak.png" alt="" class="flag" width="56" height="56">
             <div>
-              <p class='lang-label'>Bruntálský speciál</p>
+              <p class="lang-label">Bruntálský speciál</p>
               <h2>BPK</h2>
             </div>
           </div>
-          <ul class='downloads'>
-            <li>
-              <a href='pdf/BPK_2027.pdf' download='BPK_2027.pdf'>PDF 2027</a>
-            </li>
-            <li class='downloads-divider' aria-hidden='true'></li>
-            <li>
-              <a href='png/BPK_2027.png' download='BPK_2027.png'>png 2027</a>
-            </li>
+          <ul class="downloads">
+            <li><a href="pdf/BPK_2027.pdf" download>PDF 2027<span class="visually-hidden"> – bruntálský speciál</span></a></li>
           </ul>
-          <div class="announcement_1">
-            <br>„Věnováno bruntalákům s ohledem na svérázný běh roku v neobyčejných podmínkách tohoto kraje;-)“
-          </div>
+          <div class="downloads-divider" aria-hidden="true"></div>
+          <ul class="downloads">
+            <li><a href="png/BPK_2027.png" download>PNG 2027<span class="visually-hidden"> – bruntálský speciál</span></a></li>
+          </ul>
+          <p class="card-note">„Věnováno bruntalákům s ohledem na svérázný běh roku v neobyčejných podmínkách tohoto kraje ;-)“</p>
         </div>
       </section>
-      <div class='page-divider' aria-hidden='true'></div>
-      <section class='notice-stack' aria-label='Poznámky'>
-        <div class='announcement_2'>
-          <b>TIP</b>
-          <br>Pro nejlepší výsledek zvol při tisku z PDF na formát A4 možnost „Skutečná velikost“. Pro tisk na formát A3 vyber „Přizpůsobit“.
+
+      <div class="page-divider" aria-hidden="true"></div>
+
+      <section class="notice-stack" aria-label="Poznámky">
+        <div class="notice notice--tip">
+          <strong class="notice-label">TIP</strong>
+          <p>Pro nejlepší výsledek zvol při tisku z PDF na formát A4 možnost „Skutečná velikost“. Pro tisk na formát A3 vyber „Přizpůsobit“.</p>
         </div>
-        <div class='announcement_3'>
-          <b>INFO</b>
-          <br>Konfigurace, vygenerování dokumentu a jeho rastrování jsou automatizovány v Pythonu. Zadáním data a volbou barvy pro dny víkendu je změna nebo realizace kompletního kalendáře na libovolný rok otázkou minuty.
+        <div class="notice notice--info">
+          <strong class="notice-label">INFO</strong>
+          <p>Konfigurace, vygenerování dokumentu a jeho rastrování jsou automatizovány v Pythonu. Zadáním data a volbou barvy pro dny víkendu je změna nebo realizace kompletního kalendáře na libovolný rok otázkou minuty.</p>
         </div>
       </section>
-      <img src='img/logo_rf_148.png' srcset='img/logo_rf_148.png 2x, img/logo_rf_224.png 3x' alt='Logo' class='logo_rf' draggable='false'>
-      <section class='feedback' aria-labelledby='feedback-title'>
-          <p class='feedback-title' id='feedback-title'>Máš co jsi tady hledal(a)?</p>
-        <div class='feedback-actions' role='group' aria-label='Ohodnotit stránku'>
-          <button class='feedback-button feedback-button--up' id='feedback-up' type='button' aria-label='Líbí se mi' aria-pressed='false' title='Ujde to'>
-            <svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
-              <path d='M7 10v10H3V10h4Zm2 10V9.7l3.2-6.2c.3-.6 1-.9 1.7-.7.8.2 1.3 1 1.1 1.8L14.2 8H19c1.2 0 2.2 1 2.2 2.2 0 .2 0 .4-.1.6l-1.7 7c-.2 1-1.1 1.7-2.1 1.7H9Z' />
+
+      <img src="img/logo_rf_148.png" srcset="img/logo_rf_148.png 2x, img/logo_rf_224.png 3x" alt="" class="logo" width="90" height="90" draggable="false">
+
+      <section class="feedback" aria-labelledby="feedback-title">
+        <p class="feedback-title" id="feedback-title">Máš co jsi tady hledal(a)?</p>
+        <div class="feedback-actions" role="group" aria-labelledby="feedback-title">
+          <button class="feedback-button feedback-button--up" id="feedback-up" type="button" aria-label="Ujde to" title="Ujde to" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 10v10H3V10h4Zm2 10V9.7l3.2-6.2c.3-.6 1-.9 1.7-.7.8.2 1.3 1 1.1 1.8L14.2 8H19c1.2 0 2.2 1 2.2 2.2 0 .2 0 .4-.1.6l-1.7 7c-.2 1-1.1 1.7-2.1 1.7H9Z"></path>
             </svg>
           </button>
-          <button class='feedback-button feedback-button--down' id='feedback-down' type='button' aria-label='Nelíbí se mi' aria-pressed='false' title='O ničem!'>
-            <svg viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
-              <path d='M7 14V4H3v10h4Zm2-10v10.3l3.2 6.2c.3.6 1 .9 1.7.7.8-.2 1.3-1 1.1-1.8L14.2 16H19c1.2 0 2.2-1 2.2-2.2 0-.2 0-.4-.1-.6l-1.7-7c-.2-1-1.1-1.7-2.1-1.7H9Z' />
+          <button class="feedback-button feedback-button--down" id="feedback-down" type="button" aria-label="O ničem" title="O ničem!" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M7 14V4H3v10h4Zm2-10v10.3l3.2 6.2c.3.6 1 .9 1.7.7.8-.2 1.3-1 1.1-1.8L14.2 16H19c1.2 0 2.2-1 2.2-2.2 0-.2 0-.4-.1-.6l-1.7-7c-.2-1-1.1-1.7-2.1-1.7H9Z"></path>
             </svg>
           </button>
         </div>
-        <p class='feedback-message' id='feedback-message' aria-live='polite'></p>
+        <p class="feedback-message" id="feedback-message" aria-live="polite"></p>
       </section>
-      <div class='page-divider' aria-hidden='true'></div>
-      <section class='support' aria-label='Kontakt a podpora'>
-        <p class='note'>Kalendář na jiný rok? Podněty? Chyby?</p>
-        <p class='contact'>
-          <a href='mailto:tosuia@tosuia.com'>tosuia@tosuia.com</a>
-        </p>
-        <img class='qr' src='img/10.png' alt='QR kód pro příspěvek na kafe'>
-        <br>
-        <p class='copyright'>© 2026 RF<br>Kalendáře jsou určeny pouze pro osobní použití.<br>Jejich prodej, komerční využití, vydávání za vlastní dílo nebo jakékoli úpravy nejsou povoleny.</p>
-      </section>
+
+      <div class="page-divider" aria-hidden="true"></div>
+
+      <footer class="support">
+        <p class="note">Kalendář na jiný rok? Podněty? Chyby?</p>
+        <p class="contact"><a href="mailto:tosuia@tosuia.com">tosuia@tosuia.com</a></p>
+        <!-- TODO: wrap the QR in a link to the donation page so phone users can tap it -->
+        <img class="qr" src="img/10.png" alt="QR kód pro příspěvek na kafe" width="190" height="190" loading="lazy" decoding="async">
+        <p class="copyright">© 2026 RF<br>Kalendáře jsou určeny pouze pro osobní použití.<br>Jejich prodej, komerční využití, vydávání za vlastní dílo nebo jakékoli úpravy nejsou povoleny.</p>
+        <p class="copyright"><button type="button" class="link-button" id="consent-reopen">Nastavení cookies</button></p>
+      </footer>
     </main>
-    <script src='tracking.js?v=2'></script>
-    <script>
-      (function() {
-        var btn = document.getElementById('theme-toggle');
-        if (!btn) return;
-        var themeMeta = document.querySelector('meta[name="theme-color"]');
 
-        function syncMeta(theme) {
-          if (themeMeta) {
-            themeMeta.setAttribute('content', theme === 'light' ? '#f7efe3' : '#120d08');
-          }
-        }
-        syncMeta(document.documentElement.getAttribute('data-theme') || 'dark');
-        btn.addEventListener('click', function() {
-          var current = document.documentElement.getAttribute('data-theme');
-          var next = current === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('theme', next);
-          } catch (e) {}
-          syncMeta(next);
-        });
-      })();
-      (function() {
-        var upButton = document.getElementById('feedback-up');
-        var downButton = document.getElementById('feedback-down');
-        var message = document.getElementById('feedback-message');
-        var storageKey = 'calendar-site-feedback';
-        var feedbackMessageTimer;
-        var submittedFeedback = null;
-        if (!upButton || !downButton || !message) return;
+    <div class="consent" id="consent" role="region" aria-label="Souhlas s cookies" hidden>
+      <p>Může tento web používat cookies pro zmapování zájmu?</p>
+      <div class="consent-actions">
+        <button type="button" class="consent-button" data-consent="denied">Odmítnout</button>
+        <button type="button" class="consent-button consent-button--primary" data-consent="granted">Souhlasím</button>
+      </div>
+    </div>
 
-        function setFeedback(choice, announce) {
-          var isUp = choice === 'up';
-          var isDown = choice === 'down';
-          upButton.classList.toggle('is-selected', isUp);
-          downButton.classList.toggle('is-selected', isDown);
-          upButton.setAttribute('aria-pressed', String(isUp));
-          downButton.setAttribute('aria-pressed', String(isDown));
-          clearTimeout(feedbackMessageTimer);
-          if (choice && announce) {
-            message.textContent = isUp ? 'Paráda! Díky😊' : 'Hmmm...😏';
-            feedbackMessageTimer = setTimeout(function() {
-              message.textContent = '';
-            }, 3000);
-          } else {
-            message.textContent = '';
-          }
-        }
-
-        function sendFeedbackToAnalytics(choice, previousChoice) {
-          if (typeof gtag !== 'function') return;
-          gtag('event', 'calendar_feedback', {
-            feedback_rating: choice,
-            previous_rating: previousChoice || 'none'
-          });
-        }
-
-        function saveFeedback(choice) {
-          var previousChoice = submittedFeedback;
-          try {
-            previousChoice = localStorage.getItem(storageKey) || previousChoice;
-          } catch (e) {}
-          if (previousChoice === 'up' || previousChoice === 'down') {
-            submittedFeedback = previousChoice;
-            setFeedback(previousChoice, true);
-            message.textContent = 'Tady se už známkovalo...';
-            return;
-          }
-          submittedFeedback = choice;
-          sendFeedbackToAnalytics(choice, null);
-          try {
-            localStorage.setItem(storageKey, choice);
-          } catch (e) {}
-          setFeedback(choice, true);
-        }
-        upButton.addEventListener('click', function() {
-          saveFeedback('up');
-        });
-        downButton.addEventListener('click', function() {
-          saveFeedback('down');
-        });
-        try {
-          var savedFeedback = localStorage.getItem(storageKey);
-          if (savedFeedback === 'up' || savedFeedback === 'down') {
-            submittedFeedback = savedFeedback;
-            setFeedback(savedFeedback, false);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script src="tracking.js?v=3"></script>
   </body>
 </html>

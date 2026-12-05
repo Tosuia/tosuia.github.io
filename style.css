@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Theme tokens
+   ========================================================================== */
 :root {
     color-scheme: dark;
     --page-bg: #120d08;
@@ -10,13 +13,15 @@
     --heading: #fffaf2;
     --gold: #d8af62;
     --gold-2: #f6dd9d;
-    --gold-3: #9b6c27;
     --line: rgba(246, 221, 157, 0.24);
     --line-strong: rgba(246, 221, 157, 0.46);
     --shadow: rgba(0, 0, 0, 0.46);
     --success: #3ec91e;
     --warning: #f52b0c;
     --focus: #f7d47d;
+    --note-color: #65f5f5;
+    --tip-accent: #f7a707;
+    --info-accent: #0783f7;
     --backdrop-opacity: 0.70;
     --backdrop-tint: rgba(18, 13, 8, 0.45);
     --backdrop-blend: luminosity;
@@ -24,6 +29,8 @@
     --radius-lg: 24px;
     --radius-md: 16px;
     --divider-spacing: 30px;
+    --grid-gap: clamp(18px, 3vw, 24px);
+    --logo-gap: clamp(34px, 6vw, 60px);
 }
 
 :root[data-theme='light'] {
@@ -38,19 +45,21 @@
     --heading: #22180f;
     --gold: #9b6c27;
     --gold-2: #6f4717;
-    --gold-3: #d8af62;
     --line: rgba(113, 79, 32, 0.22);
     --line-strong: rgba(113, 79, 32, 0.42);
     --shadow: rgba(73, 48, 17, 0.18);
-    --success: #3ec91e;
-    --warning: #f52b0c;
+    --success: #1f8a0e;   /* darker green: ≥3:1 contrast on the light background */
+    --warning: #d42308;
     --focus: #8c5f17;
-    --backdrop-opacity: 0.70;
     --backdrop-tint: rgba(247, 239, 227, 0.55);
-    --backdrop-blend: luminosity;
 }
 
-* {
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -69,7 +78,7 @@ body {
         radial-gradient(circle at 12% 4%, rgba(246, 221, 157, 0.22), transparent 34rem),
         radial-gradient(circle at 88% 10%, rgba(181, 123, 51, 0.18), transparent 32rem),
         linear-gradient(145deg, var(--page-bg), var(--page-bg-2) 48%, var(--page-bg));
-    transition: background 0.35s ease, color 0.35s ease;
+    transition: color 0.35s ease;
 }
 
 body::before {
@@ -82,6 +91,7 @@ body::before {
         linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
     mask-image: radial-gradient(circle at center, black 0%, transparent 72%);
 }
 
@@ -106,6 +116,22 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   Main card
+   ========================================================================== */
 .container {
     position: relative;
     width: min(100%, 880px);
@@ -120,6 +146,7 @@ a:focus-visible {
     box-shadow:
         0 28px 85px var(--shadow),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
     backdrop-filter: blur(18px) saturate(125%);
     overflow: hidden;
 }
@@ -131,6 +158,7 @@ a:focus-visible {
     pointer-events: none;
 }
 
+/* Gold gradient hairline around the card */
 .container::before {
     inset: 0;
     border-radius: inherit;
@@ -147,6 +175,7 @@ a:focus-visible {
     mask-composite: exclude;
 }
 
+/* Soft glow in the top-right corner */
 .container::after {
     width: 260px;
     height: 260px;
@@ -156,7 +185,47 @@ a:focus-visible {
     background: radial-gradient(circle, rgba(246, 221, 157, 0.18), transparent 68%);
 }
 
-/* ---------- Theme toggle (sun/moon icon, ported from version A) ---------- */
+/* Sunken calendar backdrops (top of the hero + bottom of the footer) */
+.card-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* image is 1600×770 (~2.08:1), keep the band close to that ratio */
+    height: min(48vw, 430px);
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to bottom, var(--backdrop-tint), var(--backdrop-tint)),
+        url('img/backdrop.jpg');
+    background-size: cover;
+    background-blend-mode: var(--backdrop-blend);
+    opacity: var(--backdrop-opacity);
+}
+
+.card-backdrop--top {
+    top: 0;
+    background-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 38%, transparent 96%);
+    mask-image: linear-gradient(to bottom, black 0%, black 38%, transparent 96%);
+}
+
+.card-backdrop--bottom {
+    bottom: 0;
+    background-position: center bottom;
+    -webkit-mask-image: linear-gradient(to top, black 0%, black 32%, transparent 96%);
+    mask-image: linear-gradient(to top, black 0%, black 32%, transparent 96%);
+}
+
+.page-divider {
+    width: min(800px, 100%);
+    height: 2px;
+    margin: var(--divider-spacing) auto;
+    background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+/* ==========================================================================
+   Theme toggle
+   ========================================================================== */
 .theme-toggle {
     position: absolute;
     top: clamp(16px, 3vw, 24px);
@@ -196,17 +265,18 @@ a:focus-visible {
     stroke: none;
 }
 
-:root[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
-:root[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
-:root[data-theme='light'] .theme-toggle .icon-sun { display: none; }
-:root[data-theme='light'] .theme-toggle .icon-moon { display: block; }
+:root[data-theme='dark'] .theme-toggle .icon-moon,
+:root[data-theme='light'] .theme-toggle .icon-sun {
+    display: none;
+}
 
+/* ==========================================================================
+   Hero
+   ========================================================================== */
 .hero {
     position: relative;
     z-index: 1;
     padding-top: 26px;
-    /* leaves room for the backdrop to fade out before the download grid */
-    padding-bottom: clamp(36px, 7vw, 72px);
 }
 
 .eyebrow {
@@ -238,7 +308,7 @@ a:focus-visible {
 }
 
 .header-text h1 {
-    margin: 0 0 14px;     /* original margin restored; position/z-index removed */
+    margin: 0 0 14px;
     color: var(--heading);
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: clamp(3rem, 10vw, 6rem);
@@ -249,44 +319,61 @@ a:focus-visible {
     text-shadow: 0 2px 26px var(--shadow);
 }
 
-.header-text p {
+.caps {
+    text-transform: uppercase;
+}
+
+.features {
     max-width: 620px;
     margin: 0 auto;
+    padding: 0;
+    list-style: none;
     color: var(--text-muted);
     font-size: clamp(1rem, 2vw, 1.14rem);
     font-weight: 500;
     line-height: 1.7;
 }
 
-/* ---------- Sunken calendar backdrops (top hero + bottom support) ---------- */
-.card-backdrop {
+.features li::before {
+    content: '•\00a0';
+    content: '•\00a0' / '';   /* bullet is decorative for screen readers */
+}
+
+.calendar-wrap {
+    position: relative;            /* anchor for the handwritten note */
+    container-type: inline-size;   /* lets the note scale with the image */
+    width: 80%;
+    max-width: 680px;
+    margin: 18px auto;
+}
+
+.calendar-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 28px var(--shadow);
+}
+
+.handwritten-note {
     position: absolute;
-    left: 0;
-    right: 0;
-    /* image is 1600x770 (~2.08:1) — keep the band close to that ratio */
-    height: min(48vw, 430px);
-    z-index: 0;
+    left: 50%;
+    bottom: 10%;
+    z-index: 2;
+    transform: translateX(-50%) rotate(-5deg);
+    font-family: 'Over the Rainbow', cursive;
+    font-size: 20cqw;              /* % of the calendar container width */
+    font-weight: 400;              /* the font has no bold, 600 was faked */
+    line-height: 1.2;
+    color: var(--note-color);
+    text-shadow:
+        0 0 0.03em rgba(0, 0, 0, 0.9),
+        0 0.03em 0.15em rgba(0, 0, 0, 0.9);
     pointer-events: none;
-    background-image:
-        linear-gradient(to bottom, var(--backdrop-tint), var(--backdrop-tint)),
-        url('img/backdrop.jpg');
-    background-size: cover;
-    background-blend-mode: var(--backdrop-blend);
-    opacity: var(--backdrop-opacity);
-}
-
-.card-backdrop--top {
-    top: 0;
-    background-position: center top;
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 38%, transparent 96%);
-    mask-image: linear-gradient(to bottom, black 0%, black 38%, transparent 96%);
-}
-
-.card-backdrop--bottom {
-    bottom: 0;
-    background-position: center bottom;
-    -webkit-mask-image: linear-gradient(to top, black 0%, black 32%, transparent 96%);
-    mask-image: linear-gradient(to top, black 0%, black 32%, transparent 96%);
+    white-space: nowrap;
 }
 
 .updated {
@@ -308,24 +395,25 @@ a:focus-visible {
     box-shadow: 0 0 16px var(--gold);
 }
 
+/* ==========================================================================
+   Download cards
+   ========================================================================== */
 .download-grid {
     position: relative;
     z-index: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(18px, 3vw, 24px);
-    margin: 0 0 18px;
+    gap: var(--grid-gap);
 }
 
 .download-grid .lang-card:nth-child(3) {
     grid-column: 1 / -1;
-    width: calc((100% - clamp(18px, 3vw, 24px)) / 2);
+    width: calc((100% - var(--grid-gap)) / 2);
     justify-self: center;
 }
 
 .lang-card,
-.announcement_2,
-.announcement_3 {
+.notice {
     position: relative;
     border: 1px solid var(--line);
     background:
@@ -349,6 +437,7 @@ a:focus-visible {
     box-shadow: 0 24px 54px var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
+/* Shimmer sweep on hover */
 .lang-card::before,
 .downloads a::before {
     content: '';
@@ -410,40 +499,24 @@ a:focus-visible {
     z-index: 1;
     display: grid;
     gap: 11px;
-    list-style: none;
-    padding: 0;
     margin: 0;
-}
-
-.downloads li + li {
-    margin-top: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .downloads-divider {
     width: min(180px, 56%);
     height: 1px;
-    margin: 8px auto;
-    padding: 0;
-    border: 0;
-    background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
-}
-
-.page-divider {
-    width: min(800px, 100%);
-    height: 2px;
-    margin: var(--divider-spacing) auto;
-    padding: 0;
-    border: 0;
+    margin: 19px auto;
     background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
 }
 
 .downloads a {
     position: relative;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    width: 100%;
     min-height: 54px;
     padding: 14px 17px 14px 20px;
     border: 1px solid var(--line);
@@ -469,6 +542,7 @@ a:focus-visible {
 
 .downloads a::after {
     content: '↓';
+    content: '↓' / '';
     display: grid;
     place-items: center;
     width: 28px;
@@ -487,31 +561,31 @@ a:focus-visible {
     filter: brightness(1.07);
 }
 
-.notice-stack {
-    position: relative;
-    z-index: 1;
-}
-
-.announcement_1 {
-    max-width: 100%;
-    margin: 8px auto;    
+.card-note {
+    margin: 1.25rem auto 0;
+    padding-inline: 1rem;
     color: var(--text-muted);
     font-size: 0.97rem;
-    line-height: 1.65;
-    text-align: center;
     font-style: italic;
+    line-height: 1.65;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     text-wrap: balance;
     hyphens: auto;
-    overflow-wrap: break-word;        
-    padding-inline: 1rem;
+    overflow-wrap: break-word;
 }
 
-.announcement_2,
-.announcement_3 {
-    max-width: 100%;
+/* ==========================================================================
+   Notices (TIP / INFO)
+   ========================================================================== */
+.notice-stack {
+    position: relative;
+    z-index: 1;
+    display: flow-root;
+}
+
+.notice {
     margin: 18px auto;
-    padding: 18px 20px 18px 22px;
+    padding: 18px 1rem;
     border-radius: var(--radius-md);
     color: var(--text);
     font-size: 0.97rem;
@@ -519,46 +593,54 @@ a:focus-visible {
     text-align: justify;
     hyphens: auto;
     overflow-wrap: break-word;
-    padding-inline: 1rem;
 }
 
-
-.announcement_2 {
-    border-left: 5px solid #f7a707;
+.notice-stack > :first-child {
+    margin-top: 0;
 }
 
-.announcement_3 {
-    border-left: 5px solid #0783f7;
+.notice-stack > :last-child {
+    margin-bottom: 0;
 }
-.announcement_1 b
-.announcement_2 b,
-.announcement_3 b {
+
+.notice--tip {
+    border-left: 5px solid var(--tip-accent);
+}
+
+.notice--info {
+    border-left: 5px solid var(--info-accent);
+}
+
+.notice-label {
+    display: block;
     color: var(--heading);
 }
 
-.logo_rf {
+.notice p {
+    margin: 0;
+}
+
+/* ==========================================================================
+   Logo + feedback
+   ========================================================================== */
+.logo {
     display: block;
     width: 90px;
     height: 90px;
-    margin: clamp(34px, 6vw, 60px) auto;   /* equal top & bottom, keeps it centred */
+    margin: var(--logo-gap) auto;
     padding: 8px;
     border: 1px solid var(--line);
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.08);
     box-shadow: 0 12px 28px var(--shadow);
-    animation: spinSlow 30s linear infinite;
+    animation: spin-slow 30s linear infinite;
 }
 
-@keyframes spinSlow {
-    to { rotate: 360deg; }
-}
-
-/* ---------- Simple thumbs up/down feedback ---------- */
 .feedback {
     position: relative;
     z-index: 1;
-    margin: calc(clamp(34px, 6vw, 60px) * -0.45) auto clamp(28px, 5vw, 44px);
-    text-align: center;
+    /* pulls the block up into the logo's bottom margin */
+    margin: calc(var(--logo-gap) * -0.45) auto 0;
 }
 
 .feedback-title {
@@ -581,11 +663,10 @@ a:focus-visible {
     height: 54px;
     padding: 0;
     border: 0;
-    border-radius: 0;
+    border-radius: 50%;
     background: transparent;
-    box-shadow: none;
     cursor: pointer;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .feedback-button svg {
@@ -594,28 +675,25 @@ a:focus-visible {
     fill: currentColor;
 }
 
-.feedback-button--up {
-    color: var(--success);
-}
-
-.feedback-button--up:hover {
+.feedback-button:hover {
     transform: translateY(-3px) scale(1.05);
 }
 
-.feedback-button--up.is-selected {
-    color: var(--success)
+.feedback-button--up {
+    color: var(--success);
 }
 
 .feedback-button--down {
     color: var(--warning);
 }
 
-.feedback-button--down:hover {
-    transform: translateY(-3px) scale(1.05);
+/* Selected: tinted circle; the other button fades back */
+.feedback-button.is-selected {
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
 }
 
-.feedback-button--down.is-selected {
-    color: var(--warning)
+.feedback-actions:has(.is-selected) .feedback-button:not(.is-selected) {
+    opacity: 0.4;
 }
 
 .feedback-message {
@@ -626,15 +704,16 @@ a:focus-visible {
     font-weight: 700;
 }
 
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 .support {
     position: relative;
     z-index: 1;
-    margin-top: 0;           /* was 30px */
-    padding: 0 20px 6px;     /* top padding moved into .logo_rf's margin */
+    padding: 0 20px 6px;
 }
 
 .note {
-    position: relative;
     margin: 0 0 8px;
     color: var(--text-muted);
     font-size: 0.96rem;
@@ -642,19 +721,7 @@ a:focus-visible {
     text-shadow: 0 1px 14px var(--shadow);
 }
 
-.copyright {
-    position: relative;
-    margin: 0 0 8px;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-shadow: 0 1px 14px var(--shadow);
-    hyphens: auto;
-    overflow-wrap: break-word;
-}
-
 .contact {
-    position: relative;
     margin: 0 0 20px;
     font-size: clamp(1.1rem, 3vw, 1.35rem);
     font-weight: 800;
@@ -675,11 +742,10 @@ a:focus-visible {
 }
 
 .qr {
-    position: relative;
     display: block;
     width: min(100%, 190px);
     height: auto;
-    margin: 0 auto;
+    margin: 0 auto 1.25rem;
     padding: 8px;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
@@ -687,84 +753,112 @@ a:focus-visible {
     box-shadow: 0 20px 42px var(--shadow);
 }
 
-.calendar-wrap {
-    position: relative;   /* anchor for the handwritten note */
-    container-type: inline-size; /* enable container-relative scaling */
-    width: 80%;
-    max-width: 680px;
-    margin: 18px auto;    /* normal spacing, no overlap */
+.copyright {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-shadow: 0 1px 14px var(--shadow);
+    hyphens: auto;
+    overflow-wrap: break-word;
 }
 
-.calendar-preview {
-    display: block;
-    width: 100%;
-    height: auto;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 12px 28px var(--shadow);
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
 }
 
-.handwritten-note {
-    position: absolute;
+.link-button:hover {
+    color: var(--gold-2);
+}
+
+/* ==========================================================================
+   Cookie consent banner
+   ========================================================================== */
+.consent {
+    position: fixed;
     left: 50%;
-    bottom: 10%;
-    z-index: 2;
-    transform: translateX(-50%) rotate(-5deg);
-    font-family: 'Over the Rainbow', cursive;
-    font-size: 20cqw;    /* % of the calendar container width */
-    font-weight: 600;
-    line-height: 1.2;
-    color: #65F5F5; /* #f0a020 #FFF8ED #28BEBB*/
-    text-shadow:
-        0 0 0.03em rgba(0, 0, 0, 0.9),
-        0 0.03em 0.15em rgba(0, 0, 0, 0.9);
-    pointer-events: none;
-    white-space: nowrap;
+    bottom: 16px;
+    z-index: 10;
+    width: min(560px, calc(100% - 32px));
+    transform: translateX(-50%);
+    padding: 16px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    background: var(--surface-strong);
+    box-shadow: 0 18px 44px var(--shadow);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
 }
 
-@media (width > 760px) {
+.consent[hidden] {
+    display: none;
+}
+
+.consent p {
+    margin: 0 0 12px;
+}
+
+.consent-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.consent-button {
+    min-height: 40px;
+    padding: 8px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--text);
+    background: var(--surface-soft);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.consent-button--primary {
+    border-color: transparent;
+    color: #fff8ed;
+    background: linear-gradient(135deg, #9b6c27, #765016);
+}
+
+.consent-button:hover {
+    filter: brightness(1.1);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes shimmer {
+    from { background-position: 140% 50%; }
+    to   { background-position: -140% 50%; }
+}
+
+@keyframes spin-slow {
+    to { rotate: 360deg; }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (min-width: 761px) {
     .calendar-wrap {
         max-width: 520px;
     }
 }
 
-
-@keyframes shimmer {
-    from {
-        background-position: 140% 50%;
-    }
-    to {
-        background-position: -140% 50%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-
-    .theme-toggle:hover {
-        transform: none;
-    }
-}
-
 @media (max-width: 760px) {
-    .download-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .download-grid .lang-card:nth-child(3) {
-        grid-column: auto;
-        width: 100%;
-    }
-
     body {
         padding: 14px;
     }
@@ -801,6 +895,11 @@ a:focus-visible {
         grid-template-columns: 1fr;
     }
 
+    .download-grid .lang-card:nth-child(3) {
+        grid-column: auto;
+        width: 100%;
+    }
+
     .lang-head {
         justify-content: flex-start;
         text-align: left;
@@ -816,42 +915,25 @@ a:focus-visible {
         font-size: clamp(2.55rem, 16vw, 3.8rem);
     }
 
-    .announcement_1,
-    .announcement_2 {
+    .notice {
         padding: 16px;
     }
 }
 
-@media (width > 760px) {
-    .calendar-preview {
-        max-width: 520px;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
-}
 
-/* ---------- Consistent page-divider spacing ---------- */
-
-.hero {
-    padding-bottom: 0;
-}
-
-.download-grid {
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-.notice-stack {
-    display: flow-root;
-}
-
-.notice-stack > :first-child {
-    margin-top: 0;
-}
-
-.feedback {
-    margin-bottom: 0;
-}
-
-.support {
-    margin-top: 0;
-    padding-top: 0;
+    .theme-toggle:hover,
+    .lang-card:hover,
+    .downloads a:hover,
+    .feedback-button:hover {
+        transform: none;
+    }
 }
