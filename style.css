@@ -1,4 +1,109 @@
 /* ==========================================================================
+   Self-hosted fonts (SIL Open Font License, see fonts/OFL-*.txt)
+   "latin" covers basic letters, "latin-ext" adds Czech/Slovak diacritics;
+   the browser downloads a file only when the page uses its characters.
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/inter-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/inter-latin-ext-400-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('fonts/inter-latin-500-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('fonts/inter-latin-ext-500-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/inter-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/inter-latin-ext-700-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/inter-latin-800-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/inter-latin-ext-800-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/cormorant-garamond-latin-ext-700-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Over the Rainbow';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('fonts/over-the-rainbow-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ==========================================================================
    Theme tokens
    ========================================================================== */
 :root {
@@ -939,6 +1044,109 @@ a:focus-visible {
 
     .notice {
         padding: 16px;
+    }
+}
+
+/* ---------- Wide desktop layout (≥1100px) ----------
+   Mobile (≤760px) and tablet (761–1099px) are not affected. */
+@media (min-width: 1100px) {
+    .container {
+        width: min(100%, 1240px);
+    }
+
+    .page-divider {
+        width: 100%;
+    }
+
+    /* Hero: title | calendar | features + date */
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        column-gap: clamp(28px, 3vw, 48px);
+        align-items: center;
+    }
+
+    .header-text {
+        display: contents;   /* lets h1, calendar and list sit directly in the hero grid */
+    }
+
+    .eyebrow {
+        grid-column: 1 / -1;
+        justify-self: center;
+        margin-bottom: 28px;
+    }
+
+    .header-text h1 {
+        grid-column: 1;
+        grid-row: 2 / 4;
+        justify-self: end;
+        margin: 0;
+        font-size: clamp(2.5rem, 3.4vw, 3.25rem);
+        text-align: right;
+        white-space: nowrap;   /* keep the 3 lines exactly as written */
+    }
+
+    .calendar-wrap {
+        grid-column: 2;
+        grid-row: 2 / 4;
+        width: clamp(240px, 23vw, 300px);
+        max-width: none;
+        margin: 0;
+    }
+
+    .features {
+        grid-column: 3;
+        grid-row: 2;
+        align-self: end;
+        justify-self: start;
+        max-width: none;
+        margin: 0;
+        font-size: 1rem;
+        text-align: left;
+        white-space: nowrap;   /* lines break only where the <br> is */
+    }
+
+    /* Hanging indent: second line starts under the text, not under the bullet */
+    .features li {
+        padding-left: 1em;
+        text-indent: -1em;
+    }
+
+    .features li::before {
+        display: inline-block;
+        width: 1em;
+        text-indent: 0;
+    }
+
+    .updated {
+        grid-column: 3;
+        grid-row: 3;
+        align-self: start;
+        justify-self: start;
+        margin: 1.25rem 0 0;
+    }
+
+    /* Download cards: three in a row, top-aligned (BPK stays shorter) */
+    .download-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .download-grid .lang-card:nth-child(3) {
+        grid-column: auto;
+        width: auto;
+    }
+
+    /* TIP and INFO side by side, equal height */
+    .notice-stack {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--grid-gap);
+    }
+
+    .notice {
+        margin: 0;
     }
 }
 
