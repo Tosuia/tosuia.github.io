@@ -690,7 +690,7 @@ a:focus-visible {
     display: none;
     padding: clamp(20px, 4vw, 28px);
     border-radius: var(--radius-lg);
-    background: var(--countdown-bkgr);
+    background: var(--surface-strong);
 }
 
 .countdown-text {
