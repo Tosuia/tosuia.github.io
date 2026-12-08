@@ -118,6 +118,7 @@
     --heading: #fffaf2;
     --gold: #d8af62;
     --gold-2: #f6dd9d;
+    --countdown-bkgr: rgba(255, 255, 255, 0.055);
     --line: rgba(246, 221, 157, 0.24);
     --line-strong: rgba(246, 221, 157, 0.46);
     --shadow: rgba(0, 0, 0, 0.46);
@@ -150,6 +151,7 @@
     --heading: #22180f;
     --gold: #9b6c27;
     --gold-2: #6f4717;
+    --countdown-bkgr: rgba(255, 255, 255, 0.055);
     --line: rgba(113, 79, 32, 0.22);
     --line-strong: rgba(113, 79, 32, 0.42);
     --shadow: rgba(73, 48, 17, 0.18);
@@ -688,7 +690,7 @@ a:focus-visible {
     display: none;
     padding: clamp(20px, 4vw, 28px);
     border-radius: var(--radius-lg);
-    background: var(--surface-strong);
+    background: var(--countdown-bkgr);
 }
 
 .countdown-text {
