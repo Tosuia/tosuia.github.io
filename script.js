@@ -84,15 +84,7 @@
       applyTheme(next);
     });
 
-    // Follow system changes until the visitor picks a theme themselves.
-    if (window.matchMedia) {
-      var query = window.matchMedia('(prefers-color-scheme: light)');
-      var onChange = function (event) {
-        if (!storageGet('theme')) applyTheme(event.matches ? 'light' : 'dark');
-      };
-      if (query.addEventListener) query.addEventListener('change', onChange);
-    }
-  })();
+   })();
 
   /* ---------- Days left until the next year ---------- */
   (function () {
