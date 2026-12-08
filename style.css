@@ -1092,6 +1092,7 @@ a:focus-visible {
         grid-template-rows: auto auto auto;
         column-gap: clamp(28px, 3vw, 48px);
         align-items: center;
+        padding-bottom: 30px;
     }
 
     .header-text {
