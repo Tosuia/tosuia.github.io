@@ -701,12 +701,6 @@ a:focus-visible {
     font-size: 1.80rem;
     font-weight: 400;
     line-height: 1.00;
-    text-shadow:
-        0 0 0.02em #000,                        /* 1. Crisp, 100% opaque inner edge */
-        0 0.02em 0.06em rgba(0, 0, 0, 0.95),    /* 2. Dense mid-layer for weight */
-        0 0.05em 0.15em rgba(0, 0, 0, 0.85),    /* 3. Soft outer drop shadow */
-        0 0.08em 0.25em rgba(0, 0, 0, 0.6);     /* 4. Wide ambient depth */
-
 }
 
 .countdown-text strong {
