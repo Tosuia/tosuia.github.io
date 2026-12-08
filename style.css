@@ -694,7 +694,7 @@ a:focus-visible {
 
 .countdown-text {
     font-family: 'Over the Rainbow';
-     transform: rotate(6deg);
+     transform: rotate(4deg);
     margin: 0;
     color: var(--text);
     font-size: 1.80rem;
