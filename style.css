@@ -721,14 +721,14 @@ a:focus-visible {
     font-family: 'Over the Rainbow';
      transform: rotate(-3.0deg);
     margin: 0;
-    color: var(--countdown-font);
+    color: var(--text);
     font-size: 1.80rem;
     font-weight: 400;
     line-height: 1.00;
 }
 
 .countdown-text strong {
-    color: var(--countdown-font);
+    color: var(--text);
     font-weight: 400;
     font-size: 1.80rem;
 }
