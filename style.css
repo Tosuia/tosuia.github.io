@@ -692,6 +692,15 @@ a:focus-visible {
     border-radius: var(--radius-lg);
     rotate: -3.0deg;
     overflow: visible;
+    box-shadow:
+        /* 1. Tight contact shadow (anchors the element) */
+        0 2px 4px -1px rgba(0, 0, 0, 0.45),
+        /* 2. Mid-range penumbra (builds body) */
+        0 8px 16px -4px rgba(0, 0, 0, 0.18),
+        /* 3. Wide ambient falloff (uses current theme variable) */
+        0 20px 44px -8px var(--shadow),
+        /* 4. Subtle top light catch (replaces the dark top inset) */
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .countdown::before {
