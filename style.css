@@ -118,7 +118,7 @@
     --heading: #fffaf2;
     --gold: #d8af62;
     --gold-2: #f6dd9d;
-    --countdown-bkgr: rgba(37, 27, 18, 0.86);
+    --countdown-font: #f7a707;
     --line: rgba(246, 221, 157, 0.24);
     --line-strong: rgba(246, 221, 157, 0.46);
     --shadow: rgba(0, 0, 0, 0.46);
@@ -151,7 +151,7 @@
     --heading: #22180f;
     --gold: #9b6c27;
     --gold-2: #6f4717;
-    --countdown-bkgr: rgba(37, 27, 18, 0.86);
+    --countdown-font: #2f2519;
     --line: rgba(113, 79, 32, 0.22);
     --line-strong: rgba(113, 79, 32, 0.42);
     --shadow: rgba(73, 48, 17, 0.18);
@@ -721,14 +721,14 @@ a:focus-visible {
     font-family: 'Over the Rainbow';
      transform: rotate(-3.0deg);
     margin: 0;
-    color: var(--text);
+    color: var(--countdown-font);
     font-size: 1.80rem;
     font-weight: 400;
     line-height: 1.00;
 }
 
 .countdown-text strong {
-    color: var(--text);
+    color: var(--countdown-font);
     font-weight: 400;
     font-size: 1.80rem;
 }
