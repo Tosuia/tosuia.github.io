@@ -708,12 +708,12 @@ a:focus-visible {
     position: absolute;
     top: -15px;
     left: 50%;
-    width: 90px;
+    width: 100px;
     height: 32px;
     translate: -50% 0;
     rotate: 6.0deg;
-    background: rgba(246, 221, 157, 0.35);   /* translucent gold "tape" */
-    border-radius: 2px;
+    background: rgba(223, 183, 76, 1.00);   /* translucent gold "tape" */
+    border-radius: 5px;
     box-shadow: 0 2px 6px var(--shadow);
 }
 
