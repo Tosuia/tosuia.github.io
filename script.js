@@ -9,56 +9,6 @@
     try { localStorage.setItem(key, value); } catch (e) {}
   }
 
-  /* ---------- Analytics consent ---------- */
-  (function () {
-    var CONSENT_KEY = 'analytics-consent';
-    var banner = document.getElementById('consent');
-    var reopen = document.getElementById('consent-reopen');
-    if (!banner) return;
-
-    function clearGaCookies() {
-      var host = location.hostname;
-      document.cookie.split(';').forEach(function (cookie) {
-        var name = cookie.split('=')[0].trim();
-        if (name === '_ga' || name.indexOf('_ga_') === 0) {
-          document.cookie = name + '=; Max-Age=0; path=/';
-          document.cookie = name + '=; Max-Age=0; path=/; domain=' + host;
-          document.cookie = name + '=; Max-Age=0; path=/; domain=.' + host;
-        }
-      });
-    }
-
-    function setConsent(value) {
-      var previous = storageGet(CONSENT_KEY);
-      storageSet(CONSENT_KEY, value);
-      banner.hidden = true;
-
-      if (value === 'granted') {
-        gtag('consent', 'update', { analytics_storage: 'granted' });
-        window.loadAnalytics();
-      } else if (previous === 'granted') {
-        // Consent withdrawn: remove GA cookies and reload so the tag is gone.
-        gtag('consent', 'update', { analytics_storage: 'denied' });
-        clearGaCookies();
-        location.reload();
-      }
-    }
-
-    if (!storageGet(CONSENT_KEY)) banner.hidden = false;
-
-    banner.addEventListener('click', function (event) {
-      var button = event.target.closest('[data-consent]');
-      if (button) setConsent(button.getAttribute('data-consent'));
-    });
-
-    if (reopen) {
-      reopen.addEventListener('click', function () {
-        banner.hidden = false;
-        banner.querySelector('[data-consent]').focus();
-      });
-    }
-  })();
-
   /* ---------- Theme toggle ---------- */
   (function () {
     var button = document.getElementById('theme-toggle');
