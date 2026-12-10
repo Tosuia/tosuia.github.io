@@ -1046,12 +1046,6 @@ a:focus-visible {
         white-space: nowrap;   /* keep the 3 lines exactly as written */
     }
 
-    #page-title .years {
-        font-size: 1.60em;     /* Customise this multiplier for desktop */
-        display: inline-block;
-        translate: 0 -12px;    /* negative = up (e.g. -6px), positive = down (e.g. 6px) */
-    }
-
     .calendar-wrap {
         grid-column: 2;
         grid-row: 2 / 4;
