@@ -673,13 +673,13 @@ a:focus-visible {
 
 .card-note {
     margin: 1.25rem auto 0;
-    padding-inline: 1rem;
+    padding-inline: 10px;            /* same edges as the buttons */
     color: var(--text-muted);
     font-size: 0.97rem;
     font-style: italic;
     line-height: 1.65;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-    text-wrap: balance;
+    text-align: center;          /* or justify */
     hyphens: auto;
     overflow-wrap: break-word;
 }
