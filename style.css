@@ -160,7 +160,7 @@
     --focus: #8c5f17;
     --backdrop-tint: rgba(247, 239, 227, 0.55);
     --note-ink: #2b3550;              /* blue-black pen ink */
-    --note-accent: #9b6c27;
+    --note-accent: var(--tip-accent);
 }
 
 /* ==========================================================================
@@ -734,7 +734,7 @@ a:focus-visible {
 
 .countdown-text strong {
     color: var(--note-accent);
-    font-size: 2.5rem;
+    font-size: 2.22rem;
     font-weight: 400;
 }
 
