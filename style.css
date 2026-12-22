@@ -738,7 +738,7 @@ a:focus-visible {
     color: #2b3550;
     transform: rotate(-3.0deg);
     margin: 0;
-    font-size: 1.80rem;
+    font-size: 1.90rem;
     font-weight: 400;
     line-height: 1.00;
     text-shadow: 0 0 0.5px rgba(43, 53, 80, 0.45);
@@ -746,7 +746,7 @@ a:focus-visible {
 
 .countdown-text strong {
     color: var(--note-accent);   
-    font-size: 2.22rem;
+    font-size: 2.5rem;
     font-weight: 400;
     text-shadow: 0 0 0.5px rgba(158, 42, 32, 0.45);
 }
