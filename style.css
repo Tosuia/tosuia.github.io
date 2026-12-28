@@ -490,7 +490,7 @@ a:focus-visible {
     left: 50%;
     bottom: 10%;
     z-index: 2;
-    transform: translateX(-50%) rotate(0deg);
+    transform: translateX(-50%) rotate(-3deg);
     font-family: 'Water Brush', cursive;
     font-size: 25cqw;              /* % of the calendar container width */
     font-weight: 400;
